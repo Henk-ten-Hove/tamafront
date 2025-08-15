@@ -1,0 +1,107 @@
+# Elliott Wave Rules — Current Spec
+
+## Core detection & definitions
+
+* **Pivot structure:** waves are derived from zigzag pivots; each wave runs from one pivot to the next.
+* **Retrace ratio (of C against AB):** `|C−B| / |B−A|`.
+* **Projection (of wave 3 over wave 1):**
+
+  * **Uptrend:** `(p3 − p2) / (p1 − p0)`
+  * **Downtrend:** `(p2 − p3) / (p0 − p1)`
+    where `p0..p3` are prices at consecutive pivots.
+
+## Wave 1–2–3 (early confirmation)
+
+* **Pattern:** alternating highs/lows over four pivots (`p0→p1→p2→p3`) with consistent trend direction.
+* **No overrun:** wave-2 must **not** retrace beyond the **start** of wave-1 (uptrend: `p2 > p0`; downtrend: `p2 < p0`).
+* **Projection rule:** wave-3 is a **candidate** if projection **> 123.4%** of wave-1.
+* **PPO rule (early-friendly):** the **PPO extremum** of **wave-3 is the extremum among waves 1..3**
+  (highest in **uptrend**, lowest in **downtrend**).
+
+  * Note: wave-5 may have a higher PPO in strong uptrends; we therefore **only** compare 1..3 when confirming 3.
+* **Action:** as soon as both projection **and** PPO rules pass, **label 1, 2, 3** immediately (without waiting for waves 4–5).
+
+## Wave 4 (retrace of wave 3)
+
+* After 1–2–3 is confirmed, the next counter-move (to pivot `p4`) is classified by the **retrace of wave-3**:
+
+  * **> 50%** of wave-3: reclassify structure as **A–B–C** (prior 1–2–3 becomes **A–B–C**).
+  * **21.8%–50%** of wave-3: confirm and **label wave-4**.
+  * **≤ 21.8%**: treat as **negligible**; keep only **1, 2, 3**.
+
+> Tip: In practice, a wave-4 retrace of **~21.8%–40%** of wave-3 often offers an attractive entry in the direction of wave-5.
+
+## Wave 5 (confirmation and guidance)
+
+* Once **wave-4** is confirmed, **wave-5** is confirmed when the **next swing** moves **beyond the wave-3 extreme** in the trend direction
+  (uptrend: price exceeds wave-3 high; downtrend: price breaks wave-3 low).
+* **Typical termination guidance (not a hard rule):** wave-5 commonly ends between **200% and 261.8%** projection of **wave-1 from wave-2**.
+
+## Extended C interpretation
+
+* If the **projection** threshold (123.4%) is met **but** the **PPO extremum is not in wave-3** (among 1..3), treat the structure as a **potential extended C** rather than labeling wave-3. (Diagnostic only; we do **not** force “3” in this case.)
+
+## Label placement rules (charting)
+
+* **Position along the x-axis:** place each label at the **end pivot of the wave**:
+
+  * `1` at the end of wave-1, `2` at the end of wave-2, `3` at the end of wave-3, etc.
+  * For ABC, `A` at end of A, `B` at end of B, `C` at end of C.
+* **Vertical placement:**
+
+  * If the finishing wave **moved up**, place the label **above** the endpoint.
+  * If the finishing wave **moved down**, place the label **below** the endpoint.
+
+## Symmetry for downtrends
+
+* All thresholds and rules apply **symmetrically** with price inequalities flipped:
+
+  * No-overrun: `p2 < p0`.
+  * Projection: use `(p2 − p3) / (p0 − p1)`.
+  * PPO extremum: **lowest** PPO extremum confirms wave-3 among 1..3.
+  * “Beyond wave-3” for wave-5: price **below** wave-3 low.
+
+---
+
+## Thresholds summary
+
+* **Wave-3 projection (vs wave-1):** **> 123.4%** (1.234).
+* **Wave-4 retrace (of wave-3):**
+
+  * **> 50%** → **ABC** reclassification.
+  * **21.8%–50%** → confirm **wave-4**.
+  * **≤ 21.8%** → neglect; keep **1–2–3**.
+* **Wave-5 confirmation:** after confirmed 4, price moves **beyond wave-3** in trend direction.
+* **Wave-5 guide:** **200%–261.8%** of wave-1 (projected from wave-2).
+
+---
+
+## Operational flow (numbered)
+
+1. **Compute pivots** (zigzag).
+2. **Attempt early 1–2–3** on the latest **4 pivots**: pattern OK → no-overrun → projection > **1.234** → PPO extremum in **wave-3** (among 1..3).
+3. **When a 5th pivot appears**, evaluate **wave-4**:
+
+   * Retrace **> 50%** of wave-3 → **label A, B, C** (at ends; above/below by direction).
+   * Retrace **21.8%–50%** → **label 1, 2, 3, 4** (at ends; above/below by direction).
+   * Retrace **≤ 21.8%** → keep **1, 2, 3**.
+4. **When a 6th pivot appears** after a confirmed **4**:
+
+   * If price pushes **beyond wave-3** in the trend direction → **label 5** (at end; above/below by direction).
+   * Optionally monitor **200%–261.8%** projection zone for likely wave-5 termination.
+
+---
+
+* **Summary / issues**
+
+  * • Rules favor **early detection** of 1–2–3 while protecting against false 3’s via **PPO extremum among 1..3**.
+  * • **Wave-5 PPO** can exceed wave-3 in strong trends; the spec accounts for this (we don’t compare against wave-5 to confirm 3).
+  * • **ABC override** is explicit for wave-4 retrace **> 50%**.
+  * • **Labeling** occurs at **wave ends**, with **vertical placement by direction**.
+
+* **Sample application steps**
+
+  1. Run zigzag; pick latest 4 pivots; compute projection and PPO extrema for waves 1..3.
+  2. If projection > **1.234** and PPO extremum is in wave-3, emit labels **1–2–3** (endpoints; above/below by direction).
+  3. On next pivot, measure wave-4 retrace; classify per **>50%**, **21.8–50%**, or **≤21.8%**, and label accordingly.
+  4. After a confirmed 4, if the next move exceeds wave-3 extreme in trend direction, label **5** and watch the **200–261.8%** target zone.
